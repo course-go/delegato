@@ -8,7 +8,7 @@ dev:
 
 .PHONY: test
 test:
-	go test -cover -race -timeout 30s ./...
+	go test -cover -coverprofile coverage.out -race -timeout 30s ./...
 
 .PHONY: lint
 lint:
