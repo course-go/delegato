@@ -9,8 +9,8 @@ import (
 	"time"
 
 	"github.com/course-go/delegato/internal/api"
-	"github.com/course-go/delegato/internal/database"
 	"github.com/course-go/delegato/internal/gemini"
+	"github.com/course-go/delegato/internal/postgres"
 	"github.com/course-go/delegato/internal/status"
 )
 
@@ -30,15 +30,15 @@ func main() {
 		registry.RegisterComponent(gemini.ComponentName, status.OK)
 	}
 
-	repository, err := database.NewRepository()
+	repository, err := postgres.NewRepository()
 	if err != nil {
 		slog.Error("failed creating database repository",
 			"error", err.Error(),
 		)
-		registry.RegisterComponent(database.ComponentName, status.ERROR)
+		registry.RegisterComponent(postgres.ComponentName, status.ERROR)
 	} else {
 		slog.Info("initialized database repository")
-		registry.RegisterComponent(database.ComponentName, status.OK)
+		registry.RegisterComponent(postgres.ComponentName, status.OK)
 	}
 
 	api := api.New(client, repository, registry)

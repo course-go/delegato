@@ -6,19 +6,19 @@ import (
 	"net/http"
 
 	"github.com/course-go/delegato/internal/api/dto"
-	"github.com/course-go/delegato/internal/database"
 	"github.com/course-go/delegato/internal/gemini"
+	"github.com/course-go/delegato/internal/postgres"
 	"github.com/course-go/delegato/internal/prompt"
 	"github.com/course-go/delegato/internal/status"
 )
 
 type API struct {
 	gemini     gemini.Client
-	repository database.Repository
+	repository postgres.Repository
 	registry   status.Registry
 }
 
-func New(gemini gemini.Client, repository database.Repository, registry status.Registry) API {
+func New(gemini gemini.Client, repository postgres.Repository, registry status.Registry) API {
 	return API{
 		gemini:     gemini,
 		repository: repository,
