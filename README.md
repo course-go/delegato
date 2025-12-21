@@ -1,3 +1,6 @@
+[![Go Report Card](https://goreportcard.com/badge/github.com/course-go/delegato)](https://goreportcard.com/report/github.com/course-go/delegato)
+![Go version](https://img.shields.io/github/go-mod/go-version/course-go/chanoodle)
+
 # Delegato
 
 Delegato is a simple service that exposes a simple REST API for forwarding LLM
