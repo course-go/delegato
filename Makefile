@@ -2,8 +2,8 @@
 build:
 	go build -o bin/delegato cmd/delegato/main.go
 
-.PHONY: dev
-dev:
+.PHONY: run
+run:
 	go run cmd/delegato/main.go
 
 .PHONY: test
